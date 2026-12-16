@@ -2,6 +2,7 @@ package com.equipit.equipment;
 
 import java.util.List;
 import org.springframework.stereotype.Service;
+import java.time.LocalDate;
 
 @Service
 public class EquipmentService {
@@ -16,10 +17,39 @@ public class EquipmentService {
     }
 
     public Equipment borrowEquipment(Long id, String firstName, String lastName) {
-        throw new UnsupportedOperationException("Exercise 1: implement equipment borrowing");
+        Equipment equipment = repository.findById(id)
+                .orElseThrow(() -> new UnsupportedOperationException("Equipment not found with id: " + id));
+
+        if (!equipment.isAvailable()) {
+            throw new UnsupportedOperationException("Equipment is already borrowed with id: " + id);
+        }
+
+        equipment.setAvailable(false);
+        equipment.setBorrowerFirstName(firstName);
+        equipment.setBorrowerLastName(lastName);
+        equipment.setBorrowedAt(LocalDate.now());
+
+        return repository.save(equipment);
     }
 
     public Equipment returnEquipment(Long id) {
-        throw new UnsupportedOperationException("Exercise 1: implement equipment return");
+        Equipment equipment = repository.findById(id)
+                .orElseThrow(() -> new UnsupportedOperationException("Equipment not found with id: " + id));
+
+        if (equipment.isAvailable()) {
+            throw new UnsupportedOperationException("Equipment is already available with id: " + id);
+        }
+
+        equipment.setAvailable(true);
+        equipment.setBorrowerFirstName(null);
+        equipment.setBorrowerLastName(null);
+        equipment.setLastReturnedAt(LocalDate.now());
+
+        return repository.save(equipment);
+    }
+
+    public Equipment createEquipment(String name, String category) {
+        Equipment equipment = new Equipment(name, category);
+        return repository.save(equipment);
     }
 }

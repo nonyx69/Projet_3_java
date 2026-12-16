@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.PostMapping;
 
 @RestController
 @RequestMapping("/api/equipment")
@@ -22,6 +23,12 @@ public class EquipmentController {
     @GetMapping
     public List<Equipment> findAll() {
         return service.findAll();
+    }
+
+    @PostMapping
+    public ResponseEntity<Equipment> createEquipment(@Valid @RequestBody Equipment request) {
+        Equipment created = service.createEquipment(request.getName(), request.getCategory());
+        return ResponseEntity.ok(created);
     }
 
     @PutMapping("/{id}/borrow")

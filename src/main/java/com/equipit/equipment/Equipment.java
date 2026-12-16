@@ -34,4 +34,24 @@ public class Equipment {
     public String getBorrowerLastName() { return borrowerLastName; }
     public LocalDate getBorrowedAt() { return borrowedAt; }
     public LocalDate getLastReturnedAt() { return lastReturnedAt; }
+
+    public void setAvailable(boolean available) {
+        this.available = available;
+    }
+
+    public void setBorrowerFirstName(String borrowerFirstName) {
+        this.borrowerFirstName = borrowerFirstName;
+    }
+
+    public void setBorrowerLastName(String borrowerLastName) {
+        this.borrowerLastName = borrowerLastName;
+    }
+
+    public void setBorrowedAt(LocalDate borrowedAt) {
+        this.borrowedAt = borrowedAt;
+    }
+
+    public void setLastReturnedAt(LocalDate lastReturnedAt) {
+        this.lastReturnedAt = lastReturnedAt;
+    }
 }

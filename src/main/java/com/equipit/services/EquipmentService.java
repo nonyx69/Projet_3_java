@@ -1,6 +1,9 @@
-package com.equipit.equipment;
+package com.equipit.services;
 
 import java.util.List;
+
+import com.equipit.model.Equipment;
+import com.equipit.repository.EquipmentRepository;
 import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 

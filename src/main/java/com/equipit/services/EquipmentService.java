@@ -1,11 +1,11 @@
 package com.equipit.services;
 
-import java.util.List;
-
 import com.equipit.model.Equipment;
 import com.equipit.repository.EquipmentRepository;
-import org.springframework.stereotype.Service;
+import jakarta.persistence.EntityNotFoundException;
 import java.time.LocalDate;
+import java.util.List;
+import org.springframework.stereotype.Service;
 
 @Service
 public class EquipmentService {
@@ -21,10 +21,10 @@ public class EquipmentService {
 
     public Equipment borrowEquipment(Long id, String firstName, String lastName) {
         Equipment equipment = repository.findById(id)
-                .orElseThrow(() -> new UnsupportedOperationException("Equipment not found with id: " + id));
+                .orElseThrow(() -> new EntityNotFoundException("Équipement introuvable avec l'id : " + id));
 
         if (!equipment.isAvailable()) {
-            throw new UnsupportedOperationException("Equipment is already borrowed with id: " + id);
+            throw new IllegalStateException("L'équipement " + id + " est déjà emprunté.");
         }
 
         equipment.setAvailable(false);
@@ -37,10 +37,10 @@ public class EquipmentService {
 
     public Equipment returnEquipment(Long id) {
         Equipment equipment = repository.findById(id)
-                .orElseThrow(() -> new UnsupportedOperationException("Equipment not found with id: " + id));
+                .orElseThrow(() -> new EntityNotFoundException("Équipement introuvable avec l'id : " + id));
 
         if (equipment.isAvailable()) {
-            throw new UnsupportedOperationException("Equipment is already available with id: " + id);
+            throw new IllegalStateException("L'équipement " + id + " n'est pas emprunté.");
         }
 
         equipment.setAvailable(true);

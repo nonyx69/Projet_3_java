@@ -6,7 +6,6 @@ import './styles.css';
 const API = 'http://localhost:8080/api/equipment';
 type Row = Record<string, unknown>;
 
-// Traduction des colonnes connues (à compléter selon ton JSON exact)
 const LABELS: Record<string, string> = {
     name: 'Nom',
     category: 'Catégorie',
@@ -18,7 +17,7 @@ const LABELS: Record<string, string> = {
     firstName: 'Prénom',
     lastName: 'Nom',
     borrowedAt: 'Date d\'emprunt',
-    returnedAt: 'Date de retour',
+    lastReturnedAt: 'Date de retour',
 };
 
 function formatValue(val: unknown): string {

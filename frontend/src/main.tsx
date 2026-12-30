@@ -26,6 +26,18 @@ function formatValue(val: unknown): string {
     return String(val);
 }
 
+// Détermine si l'équipement est disponible (selon le format renvoyé par l'API)
+function isRowAvailable(r: Row): boolean {
+    if (typeof r.available === 'boolean') return r.available;
+    if (typeof r.status === 'string') {
+        const s = r.status.toUpperCase();
+        if (s === 'AVAILABLE' || s === 'DISPONIBLE') return true;
+        if (s === 'BORROWED' || s === 'EMPRUNTE' || s === 'EMPRUNTÉ') return false;
+    }
+    if ('borrower' in r) return !r.borrower;
+    return true;
+}
+
 function App() {
     const [rows, setRows] = useState<Row[]>([]);
     const [err, setErr] = useState('');
@@ -127,6 +139,7 @@ function App() {
                     rows.map((r, i) => {
                         const rowId = String(r.id ?? '');
                         const isBorrowing = borrowingId === rowId;
+                        const available = isRowAvailable(r);
 
                         return (
                             <tr key={rowId || i}>
@@ -156,15 +169,18 @@ function App() {
                                         </div>
                                     ) : (
                                         <div className="inline-form">
-                                            <button onClick={() => setBorrowingId(rowId)}>
-                                                Emprunter
-                                            </button>
-                                            <button
-                                                className="secondary"
-                                                onClick={() => handleReturn(rowId)}
-                                            >
-                                                Rendre
-                                            </button>
+                                            {available ? (
+                                                <button onClick={() => setBorrowingId(rowId)}>
+                                                    Emprunter
+                                                </button>
+                                            ) : (
+                                                <button
+                                                    className="secondary"
+                                                    onClick={() => handleReturn(rowId)}
+                                                >
+                                                    Rendre
+                                                </button>
+                                            )}
                                         </div>
                                     )}
                                 </td>
